@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "home-voice-assistant"
+version = "0.1.0"
+description = "A local wake-word driven home voice assistant backed by Ollama or OpenAI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "openai>=1.88.0",
+    "python-dotenv>=1.0",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+wakeword = [
+    "openwakeword>=0.6.0",
+]
+vad = [
+    "webrtcvad>=2.0.10",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+home-voice-assistant = "home_voice_assistant.app:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
